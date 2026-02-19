@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>เครื่องสุ่มลุ้นรวย - พลังเลขมงคล 2568</title>
+    <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;700&display=swap" rel="stylesheet">
+    <style>
+        /* CSS: ธีมขลัง ศักดิ์สิทธิ์ */
+        :root {
+            --primary-color: #f0c420; /* สีทองสว่าง */
+            --secondary-color: #b8860b; /* สีทองเข้ม */
+            --bg-color: #1a0505; /* สีแดงเลือดหมู */
+            --text-color: #ffffff;
+            --box-bg: rgba(20, 0, 0, 0.9);
+            --error-color: #ff3333;
+        }
+
+        body {
+            font-family: 'Sarabun', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background-image: radial-gradient(circle, #4a0000 0%, #000000 100%);
+        }
+
+        .container {
+            background: var(--box-bg);
+            border: 2px solid var(--primary-color);
+            border-radius: 20px;
+            padding: 25px;
+            max-width: 500px;
+            width: 100%;
+            text-align: center;
+            box-shadow: 0 0 30px rgba(240, 196, 32, 0.2);
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* ลายน้ำตกแต่ง */
+        .container::before {
+            content: "๙๙๙";
+            position: absolute;
+            top: -20px;
+            left: -20px;
+            font-size: 8rem;
+            opacity: 0.05;
+            color: var(--primary-color);
+            z-index: 0;
+        }
+
+        h1 {
+            color: var(--primary-color);
+            margin: 0;
+            text-shadow: 2px 2px 4px #000;
+            font-size: 1.8rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .subtitle {
+            font-size: 0.85rem;
+            color: #aaa;
+            margin-bottom: 15px;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* ส่วนดวงรายวัน */
+        .daily-fortune-box {
+            background: rgba(240, 196, 32, 0.1);
+            border: 1px dashed var(--secondary-color);
+            border-radius: 10px;
+            padding: 10px 15px;
+            margin-bottom: 20px;
+            position: relative;
+            z-index: 1;
+            text-align: center;
+        }
+        
+        .daily-fortune-title {
+            color: var(--primary-color);
+            font-weight: bold;
+            font-size: 0.9rem;
+            margin-bottom: 5px;
+            text-transform: uppercase;
+        }
+
+        .daily-fortune-text {
+            font-size: 0.8rem;
+            color: #fff;
+            font-style: italic;
+            line-height: 1.4;
+        }
+
+        /* Form Elements */
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-bottom: 15px;
+            text-align: left;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 5px;
+            color: var(--primary-color);
+            font-size: 0.85rem;
+        }
+
+        select, input {
+            width: 100%;
+            padding: 10px;
+            border-radius: 8px;
+            border: 1px solid #555;
+            background: #2a0a0a;
+            color: #fff;
+            box-sizing: border-box;
+            font-family: 'Sarabun', sans-serif;
+            transition: 0.3s;
+        }
+        
+        select:focus, input:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 5px var(--primary-color);
+        }
+
+        /* Error State (NEW) */
+        .input-error {
+            border: 2px solid var(--error-color) !important;
+            box-shadow: 0 0 10px var(--error-color);
+            animation: shake 0.3s;
+        }
+
+        @keyframes shake {
+            0% { transform: translateX(0); }
+            25% { transform: translateX(-5px); }
+            50% { transform: translateX(5px); }
+            75% { transform: translateX(-5px); }
+            100% { transform: translateX(0); }
+        }
+
+        /* Tabs */
+        .tabs {
+            display: flex;
+            background: #2a0a0a;
+            border-radius: 50px;
+            padding: 5px;
+            margin-bottom: 20px;
+            border: 1px solid #444;
+            position: relative; z-index: 1;
+        }
+        
+        .tab-btn {
+            flex: 1;
+            background: none;
+            border: none;
+            color: #888;
+            cursor: pointer;
+            padding: 10px;
+            border-radius: 40px;
+            transition: 0.3s;
+            font-size: 0.9rem;
+        }
+        
+        .tab-btn.active {
+            background: var(--primary-color);
+            color: #2a0000;
+            font-weight: bold;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+        }
+
+        /* Results */
+        .result-area {
+            background: rgba(0, 0, 0, 0.5);
+            border: 1px solid var(--secondary-color);
+            border-radius: 15px;
+            padding: 15px;
+            margin: 20px 0;
+            position: relative;
+            z-index: 1;
+        }
+
+        .big-reward {
+            margin-bottom: 15px;
+            border-bottom: 1px dashed #555;
+            padding-bottom: 10px;
+        }
+
+        .winner-number {
+            font-size: 3.2rem;
+            font-weight: 800;
+            color: var(--primary-color);
+            letter-spacing: 5px;
+            text-shadow: 0 0 15px rgba(212, 175, 55, 0.6);
+            line-height: 1.1;
+        }
+
+        .sub-reward-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+
+        .sub-number {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #fff;
+            letter-spacing: 2px;
+        }
+
+        .label-text { font-size: 0.75rem; color: #ccc; }
+
+        /* Button */
+        .btn-main {
+            background: linear-gradient(180deg, #f0c420, #b8860b);
+            border: none;
+            padding: 15px;
+            width: 100%;
+            font-size: 1.2rem;
+            font-weight: bold;
+            border-radius: 12px;
+            cursor: pointer;
+            color: #3d0000;
+            box-shadow: 0 4px 0 #8a6608;
+            transition: all 0.1s;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .btn-main:active {
+            transform: translateY(4px);
+            box-shadow: none;
+        }
+
+        .hidden { display: none; }
+        
+        /* Animation */
+        @keyframes glow {
+            0% { text-shadow: 0 0 5px var(--primary-color); }
+            50% { text-shadow: 0 0 20px var(--primary-color), 0 0 30px #fff; }
+            100% { text-shadow: 0 0 5px var(--primary-color); }
+        }
+        .calculating { animation: glow 0.8s infinite; color: #fff !important; }
+
+        .lucky-note {
+            font-size: 0.75rem;
+            color: #f0c420;
+            font-style: italic;
+            margin-top: 10px;
+            min-height: 1.2em;
+        }
+        
+        .error-msg { color: var(--error-color); font-weight: bold; }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>เครื่องสุ่มลุ้นรวย</h1>
+        <p class="subtitle">ผสานสถิติและความเชื่อ เสริมดวงปี 2568</p>
+
+        <div class="daily-fortune-box">
+            <div class="daily-fortune-title">
+                🔮 ดวงการเงินวันนี้ (<span id="today-name">--</span>)
+            </div>
+            <div id="daily-text" class="daily-fortune-text">
+                กำลังอ่านดวงดาว...
+            </div>
+        </div>
+
+        <div class="tabs">
+            <button class="tab-btn active" onclick="setMode('random')">สุ่มทั่วไป</button>
+            <button class="tab-btn" onclick="setMode('formula')">สูตรคำนวณ</button>
+            <button class="tab-btn" onclick="setMode('belief')">สายมู (ดวงเกิด)</button>
+        </div>
+
+        <div id="input-section" class="hidden">
+            <div style="margin-bottom: 10px; text-align: left;">
+                <label>วันที่เสี่ยงโชค <span style="color:red">*</span>:</label>
+                <input type="date" id="drawDate">
+            </div>
+
+            <div id="personal-info" class="hidden">
+                <div class="form-grid">
+                    <div>
+                        <label>วันเกิด <span style="color:red">*</span>:</label>
+                        <select id="birthDay">
+                            <option value="">-- เลือกวัน --</option>
+                            <option value="sunday">วันอาทิตย์</option>
+                            <option value="monday">วันจันทร์</option>
+                            <option value="tuesday">วันอังคาร</option>
+                            <option value="wednesday">วันพุธ</option>
+                            <option value="thursday">วันพฤหัสบดี</option>
+                            <option value="friday">วันศุกร์</option>
+                            <option value="saturday">วันเสาร์</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label>ปีนักษัตร <span style="color:red">*</span>:</label>
+                        <select id="zodiac">
+                            <option value="">-- เลือกปี --</option>
+                            <option value="rat">ชวด (หนู)</option>
+                            <option value="ox">ฉลู (วัว)</option>
+                            <option value="tiger">ขาล (เสือ)</option>
+                            <option value="rabbit">เถาะ (กระต่าย)</option>
+                            <option value="dragon">มะโรง (งูใหญ่)</option>
+                            <option value="snake">มะเส็ง (งูเล็ก)</option>
+                            <option value="horse">มะเมีย (ม้า)</option>
+                            <option value="goat">มะแม (แพะ)</option>
+                            <option value="monkey">วอก (ลิง)</option>
+                            <option value="rooster">ระกา (ไก่)</option>
+                            <option value="dog">จอ (สุนัข)</option>
+                            <option value="pig">กุน (หมู)</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="input-group" style="text-align:left; margin-bottom:10px;">
+                    <label>เลขชอบในใจ (Optional):</label>
+                    <input type="number" id="userLuckyNum" placeholder="เช่น 9, 168">
+                </div>
+            </div>
+        </div>
+
+        <div id="status-msg" style="color:#aaa; font-size:0.8rem; height:20px; margin-bottom:10px;"></div>
+
+        <div class="result-area">
+            <div class="big-reward">
+                <div class="label-text">รางวัลที่ 1 (6 หลัก)</div>
+                <div id="res-6" class="winner-number">------</div>
+            </div>
+            <div class="sub-reward-grid">
+                <div>
+                    <div class="label-text">เลขท้าย 3 ตัว</div>
+                    <div id="res-3" class="sub-number">---</div>
+                </div>
+                <div>
+                    <div class="label-text">เลขท้าย 2 ตัว</div>
+                    <div id="res-2" class="sub-number">--</div>
+                </div>
+            </div>
+            <div id="lucky-desc" class="lucky-note"></div>
+        </div>
+
+        <button class="btn-main" onclick="startEngine()">
+            <span id="btn-text">กดเพื่อสุ่มตัวเลข</span>
+        </button>
+    </div>
+
+    <script>
+        // 1. Data Base
+        const DATA = {
+            days: {
+                sunday:    { lucky: [1, 8], pairs: [10, 19, 37, 55, 73], avoid: [6] },
+                monday:    { lucky: [2, 5, 6], pairs: [2, 20, 47, 74, 44, 42], avoid: [1] },
+                tuesday:   { lucky: [3, 5, 6, 8], pairs: [9, 18, 36, 63, 45, 59], avoid: [2] },
+                wednesday: { lucky: [2, 4, 5, 6], pairs: [14, 50, 59, 95, 15, 65], avoid: [3] },
+                thursday:  { lucky: [1, 2, 5, 6, 9], pairs: [12, 30, 39, 48, 84, 55, 59], avoid: [7] },
+                friday:    { lucky: [2, 3, 4, 5, 6], pairs: [6, 15, 33, 60, 36, 63, 56, 65], avoid: [8] },
+                saturday:  { lucky: [1, 4, 8, 9], pairs: [17, 36, 80, 86, 63, 56], avoid: [4] }
+            },
+            zodiacs: {
+                rat: [1, 4, 8], ox: [5, 7, 9], tiger: [2, 3, 6], rabbit: [1, 8],
+                dragon: [1, 5, 9], snake: [3, 7, 8], horse: [2, 7, 8], goat: [4, 5, 9],
+                monkey: [1, 5, 7], rooster: [5, 6, 9], dog: [1, 4], pig: [3, 6, 9]
+            },
+            globalPairs: [36, 41, 42, 45, 51, 54, 56, 59, 63, 65, 24, 66, 78, 87, 15],
+            dailyHoroscope: [
+                "วันอาทิตย์: การเงินมีเกณฑ์ร้อนแรง ใช้จ่ายตามอารมณ์ ระวังหมดไปกับของฟุ่มเฟือย แต่จะมีลาภลอยจากการเดินทาง",
+                "วันจันทร์: วาจาเรียกทรัพย์ เจรจาค้าขายดีมาก มีเกณฑ์ได้โชคจากผู้หญิงหรือคนใกล้ชิด",
+                "วันอังคาร: งานหนักเงินดี ขยันแล้วรวย แต่ระวังคนขอยืมเงิน โชคลาภมาจากเลขที่บ้านหรือรถ",
+                "วันพุธ: ค้าขายคล่องตัว เงินไหลมาเทมา การลงทุนระยะสั้นเห็นผลไว สีเขียวเหนี่ยวทรัพย์วันนี้",
+                "วันพฤหัสบดี: ดวงผู้ใหญ่อุปถัมภ์ การเงินมั่นคง เหมาะกับการเสี่ยงโชคแบบใช้สติปัญญา",
+                "วันศุกร์: ดวงการเงินพุ่งแรงสุดๆ มีเกณฑ์รับทรัพย์ก้อนโต หรือได้ของขวัญมูลค่าสูง",
+                "วันเสาร์: มีเกณฑ์ได้เงินคืนจากลูกหนี้ หรือได้ลาภจากของเก่าของโบราณ ทิศเหนือให้โชค"
+            ]
+        };
+
+        let currentMode = 'random';
+        // Note: ไม่เซ็ตค่า Default วันที่ เพื่อบังคับให้ผู้ใช้กดเลือกเอง
+        // document.getElementById('drawDate').valueAsDate = new Date(); 
+        
+        updateDailyFact();
+
+        function updateDailyFact() {
+            const today = new Date();
+            const dayIndex = today.getDay();
+            const dayNames = ["วันอาทิตย์", "วันจันทร์", "วันอังคาร", "วันพุธ", "วันพฤหัสบดี", "วันศุกร์", "วันเสาร์"];
+            document.getElementById('today-name').innerText = dayNames[dayIndex];
+            document.getElementById('daily-text').innerText = DATA.dailyHoroscope[dayIndex];
+        }
+
+        function setMode(mode) {
+            currentMode = mode;
+            // Clear Errors
+            document.querySelectorAll('.input-error').forEach(el => el.classList.remove('input-error'));
+            
+            document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+
+            const inputSec = document.getElementById('input-section');
+            const personalInfo = document.getElementById('personal-info');
+            const msg = document.getElementById('status-msg');
+
+            inputSec.classList.add('hidden');
+            personalInfo.classList.add('hidden');
+            msg.innerText = "";
+            msg.className = ""; // Reset class
+            document.getElementById('lucky-desc').innerText = "";
+
+            if (mode === 'random') {
+                msg.innerText = "ระบบสุ่มอิสระ (Pure Random)";
+            } else if (mode === 'formula') {
+                inputSec.classList.remove('hidden');
+                msg.innerText = "กรุณาระบุวันที่เพื่อใช้คำนวณ";
+            } else if (mode === 'belief') {
+                inputSec.classList.remove('hidden');
+                personalInfo.classList.remove('hidden');
+                msg.innerText = "กรุณาระบุข้อมูลให้ครบเพื่อความแม่นยำ";
+            }
+        }
+
+        // ฟังก์ชันตรวจสอบ Input
+        function validateInputs() {
+            const msg = document.getElementById('status-msg');
+            msg.className = ''; 
+            let isValid = true;
+            
+            // Clear old errors
+            document.querySelectorAll('.input-error').forEach(el => el.classList.remove('input-error'));
+
+            if (currentMode === 'formula') {
+                const d = document.getElementById('drawDate');
+                if (!d.value) {
+                    d.classList.add('input-error');
+                    msg.innerText = "⚠️ กรุณาเลือก 'วันที่เสี่ยงโชค' ก่อนครับ";
+                    msg.classList.add('error-msg');
+                    isValid = false;
+                }
+            } 
+            else if (currentMode === 'belief') {
+                const d = document.getElementById('drawDate');
+                const b = document.getElementById('birthDay');
+                const z = document.getElementById('zodiac');
+
+                if (!d.value) { d.classList.add('input-error'); isValid = false; }
+                if (!b.value) { b.classList.add('input-error'); isValid = false; }
+                if (!z.value) { z.classList.add('input-error'); isValid = false; }
+
+                if (!isValid) {
+                    msg.innerText = "⚠️ กรุณากรอก 'วันที่ + วันเกิด + ปีนักษัตร' ให้ครบ";
+                    msg.classList.add('error-msg');
+                }
+            }
+            
+            return isValid;
+        }
+
+        function startEngine() {
+            // เช็คความถูกต้องก่อน
+            if (!validateInputs()) return;
+
+            const btn = document.querySelector('.btn-main');
+            const el6 = document.getElementById('res-6');
+            const el3 = document.getElementById('res-3');
+            const el2 = document.getElementById('res-2');
+            const note = document.getElementById('lucky-desc');
+            const msg = document.getElementById('status-msg');
+
+            // Reset Message style
+            msg.className = '';
+            msg.innerText = "กำลังเชื่อมต่อจักรวาล...";
+
+            btn.disabled = true;
+            [el6, el3, el2].forEach(el => {
+                el.classList.add('calculating');
+                el.innerText = (el.id === 'res-6') ? "XXXXXX" : (el.id === 'res-3' ? "XXX" : "XX");
+            });
+
+            const delay = (currentMode === 'belief') ? 2500 : 800;
+
+            setTimeout(() => {
+                let n6, n3, n2;
+                let descText = "";
+
+                if (currentMode === 'random') {
+                    n6 = randomStr(6);
+                    n3 = randomStr(3);
+                    n2 = randomStr(2);
+                    descText = "สุ่มโดยไม่มีเงื่อนไข";
+                } 
+                else if (currentMode === 'formula') {
+                    const d = new Date(document.getElementById('drawDate').value);
+                    const seed = d.getDate() * (d.getMonth() + 1) + d.getFullYear();
+                    n6 = ((seed * 123456 + Math.random()*1000) % 1000000).toString().padStart(6, '0');
+                    n3 = ((seed * 789 + Math.random()*100) % 1000).toString().padStart(3, '0');
+                    n2 = ((seed * 55 + Math.random()*10) % 100).toString().padStart(2, '0');
+                    descText = "คำนวณจากวันที่เสี่ยงโชค";
+                } 
+                else if (currentMode === 'belief') {
+                    const bDay = document.getElementById('birthDay').value;
+                    const bZodiac = document.getElementById('zodiac').value;
+                    const luckyUser = document.getElementById('userLuckyNum').value;
+
+                    let goodDigits = [];
+                    let badDigits = [];
+                    let luckyPairs = [...DATA.globalPairs];
+
+                    if (bDay && DATA.days[bDay]) {
+                        goodDigits.push(...DATA.days[bDay].lucky);
+                        badDigits.push(...DATA.days[bDay].avoid);
+                        luckyPairs.push(...DATA.days[bDay].pairs);
+                    }
+                    if (bZodiac && DATA.zodiacs[bZodiac]) {
+                        goodDigits.push(...DATA.zodiacs[bZodiac]);
+                    }
+                    if (luckyUser) {
+                        luckyUser.split('').forEach(n => goodDigits.push(parseInt(n)));
+                    }
+
+                    goodDigits = [...new Set(goodDigits)];
+                    
+                    const getWeightedDigit = () => {
+                        let num;
+                        let attempts = 0;
+                        do {
+                            if (goodDigits.length > 0 && Math.random() < 0.6) {
+                                num = goodDigits[Math.floor(Math.random() * goodDigits.length)];
+                            } else {
+                                num = Math.floor(Math.random() * 10);
+                            }
+                            attempts++;
+                        } while (badDigits.includes(num) && attempts < 3);
+                        return num;
+                    };
+
+                    if (luckyPairs.length > 0 && Math.random() < 0.7) {
+                        let pair = luckyPairs[Math.floor(Math.random() * luckyPairs.length)];
+                        n2 = pair.toString().padStart(2, '0');
+                    } else {
+                        n2 = "" + getWeightedDigit() + getWeightedDigit();
+                    }
+
+                    n3 = "" + getWeightedDigit() + getWeightedDigit() + getWeightedDigit();
+
+                    let gen6 = "";
+                    for(let i=0; i<6; i++) gen6 += getWeightedDigit();
+                    n6 = gen6;
+
+                    descText = "ใช้พลังเลขมงคลวันเกิด + ปีนักษัตร 2568";
+                }
+
+                [el6, el3, el2].forEach(el => el.classList.remove('calculating'));
+                el6.innerText = n6;
+                el3.innerText = n3;
+                el2.innerText = n2;
+                note.innerText = descText;
+                msg.innerText = "เรียบร้อย! ขอให้โชคดี";
+                
+                btn.disabled = false;
+            }, delay);
+        }
+
+        function randomStr(length) {
+            let result = '';
+            for (let i = 0; i < length; i++) {
+                result += Math.floor(Math.random() * 10);
+            }
+            return result;
+        }
+    </script>
+</body>
+</html>
